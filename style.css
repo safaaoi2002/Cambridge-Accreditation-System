@@ -1,8 +1,9 @@
 
-/* Home Section */
+/* Home Section **********************************/
 
 .home-section {
     min-height: 550px;
+    height: auto;
     background-color: #f8f9fc;
     padding: 60px 7%;
     display: flex;
@@ -26,7 +27,7 @@
 }
 
 .home-subtitle {
-    display: inline-block;
+    /* display: inline-block; */
     color: #b18b3d;
     font-size: 13px;
     font-weight: 700;
@@ -36,8 +37,9 @@
 
 .home-text h1 {
     color: #172a49;
-    font-size: clamp(32px, 4vw, 52px);
-    line-height: 1.2;
+    /* font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2; */
+    font-size: 52px;
     margin-bottom: 22px;
     font-weight: 700;
 }
@@ -49,7 +51,7 @@
 .home-text p {
     color: #596579;
     font-size: 17px;
-    line-height: 1.8;
+    line-height: 1.5;
     max-width: 550px;
     margin-bottom: 30px;
 }
@@ -82,20 +84,16 @@
     border: 2px solid #172a49;
 }
 
-.btn-primary:hover {
+.btn-primary:hover , .btn-outline:hover {
     background-color: #b18b3d;
     border-color: #b18b3d;
+    color: white;
 }
 
 .btn-outline {
     color: #172a49;
     border: 2px solid #172a49;
     background-color: transparent;
-}
-
-.btn-outline:hover {
-    background-color: #172a49;
-    color: white;
 }
 
 /* Home Image */
@@ -167,9 +165,37 @@
 
     .btn {
         width: 100%;
+        max-width: 200px;
     }
 
     .home-image img {
-        height: 220px;
+        height: 200px;
+    }
+}
+
+/* footer section  *************************************/
+.footer-section {
+    background-color: #172a49;
+    display: grid;
+    text-align: center;
+    align-items: center;
+    margin: auto;
+    grid-template-columns: 2fr 2fr 1fr ;
+    height: 100px;
+    color: #f8f9fc;
+    gap: 15px;
+    padding: 20px 5%;
+}
+.footer-icons{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+@media (max-width: 400px) {
+    .footer-section {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 15px;
+        padding: 25px 15px;
     }
 }

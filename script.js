@@ -107,3 +107,125 @@ centerSearch.addEventListener("input", function () {
 
     displayTrainingCenters(filteredCenters);
 });
+
+
+
+// trainers section **************************************************************************************************
+const trainers = [
+    {
+        id: 1,
+        name: "Ahmad Khalil",
+        specialization: "Web Development",
+        centerId: 1,
+        accreditationStatus: "Active",
+        accreditationDate: "2024-05-10"
+    },
+    {
+        id: 2,
+        name: "Sara Mohammed",
+        specialization: "Graphic Design",
+        centerId: 2,
+        accreditationStatus: "Active",
+        accreditationDate: "2023-09-15"
+    },
+    {
+        id: 3,
+        name: "Omar Hassan",
+        specialization: "Digital Marketing",
+        centerId: 3,
+        accreditationStatus: "Active",
+        accreditationDate: "2024-02-20"
+    },
+    {
+        id: 4,
+        name: "Lina Ahmad",
+        specialization: "Project Management",
+        centerId: 4,
+        accreditationStatus: "Inactive",
+        accreditationDate: "2022-11-08"
+    },
+    {
+        id: 5,
+        name: "Khaled Samir",
+        specialization: "Cybersecurity",
+        centerId: 5,
+        accreditationStatus: "Active",
+        accreditationDate: "2024-01-25"
+    },
+    {
+        id: 6,
+        name: "Maya Ibrahim",
+        specialization: "Business Administration",
+        centerId: 6,
+        accreditationStatus: "Active",
+        accreditationDate: "2023-07-12"
+    },
+    {
+        id: 7,
+        name: "Saif Badi",
+        specialization: "Cybersecurity",
+        centerId: 1,
+        accreditationStatus: "Active",
+        accreditationDate: "2025-09-10"
+    }
+];
+
+function isCenterActive(centerId) {
+    return trainingCenters.some(center =>
+        center.id === centerId &&
+        center.accreditationStatus === "Active"
+    );
+}
+
+
+function displayTrainers(trainersList) {
+    const trainersContainer = document.getElementById("trainers-container");
+
+    trainersContainer.innerHTML = "";
+
+    const activeTrainers = trainersList.filter(trainer =>
+        trainer.accreditationStatus === "Active" &&
+        isCenterActive(trainer.centerId)
+    );
+
+    if (activeTrainers.length === 0) {
+        trainersContainer.innerHTML =
+            "<p>No accredited trainers found.</p>";
+        return;
+    }
+
+    activeTrainers.forEach(trainer => {
+        const center = trainingCenters.find(center =>
+            center.id === trainer.centerId
+        );
+
+        const trainerCard = document.createElement("div");
+        trainerCard.classList.add("center-card");
+
+        trainerCard.innerHTML = `
+            <h3>${trainer.name}</h3>
+            <p><strong>Specialization:</strong> ${trainer.specialization}</p>
+            <p><strong>Training Center:</strong> ${center.name}</p>
+            <p><strong>Accreditation Status:</strong> ${trainer.accreditationStatus}</p>
+            <p><strong>Accreditation Date:</strong> ${trainer.accreditationDate}</p>
+        `;
+
+        trainersContainer.appendChild(trainerCard);
+    });
+}
+
+
+const trainerSearch = document.getElementById("trainer-search");
+
+trainerSearch.addEventListener("input", function () {
+    const searchValue = trainerSearch.value.toLowerCase();
+
+    const filteredTrainers = trainers.filter(trainer =>
+        trainer.accreditationStatus === "Active" &&
+        isCenterActive(trainer.centerId) &&
+        trainer.name.toLowerCase().includes(searchValue)
+    );
+
+    displayTrainers(filteredTrainers);
+});
+displayTrainers(trainers);

@@ -299,3 +299,82 @@
         padding: 25px 15px;
     }
 }
+
+
+
+/* centers section************************************************************************************************ */
+
+.centers-section {
+    padding: 80px 7%;
+    background-color: #f8f9fc;
+    text-align: center;
+}
+
+.centers-section h2 {
+    color: #172a49;
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+#center-search {
+    width: 100%;
+    max-width: 500px;
+    padding: 13px 16px;
+    margin-bottom: 35px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#centers-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+/* responsive design  */
+@media (max-width: 900px) {
+    #centers-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .centers-section {
+        padding: 60px 5%;
+    }
+
+    .centers-section h2 {
+        font-size: 28px;
+    }
+
+    #centers-container {
+        grid-template-columns: 1fr;
+    }
+    #center-search {
+        width: 100%;
+        max-width: 300px;
+        box-sizing: border-box;
+    }
+    
+}
+
+.center-card {
+    background-color: white;
+    padding: 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(65, 73, 23, 0.1);
+}
+
+.center-card h3 {
+    color:#aa8232;
+    margin-bottom: 15px;
+}
+
+.center-card p {
+    color: #596579;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+
